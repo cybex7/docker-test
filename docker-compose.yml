@@ -1,6 +1,18 @@
 services:
   web:
     build: .
+    env_file:
+      - .env
     container_name: docker-exercise
     ports:
       - "8080:80"
+    depends_on:
+      - api
+    volumes:
+      - ./public:/usr/share/nginx/html
+      - ./nginx.conf.template:/etc/nginx/templates/default.conf.template:ro
+
+  api:
+    build: ./api
+    env_file:
+      - .env
